@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Registers "interactive slide" as a type of embedded object, like charts and formulas.
+     The class id is written into documents and must never change. -->
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:package="org.openoffice.Office" oor:name="Embedding">
+  <node oor:name="Objects">
+    <node oor:name="5B0E7C52-3D1B-4C57-9B2E-6E1C5A7F1D30" oor:op="replace">
+      <prop oor:name="ObjectFactory"><value>io.github.teymurzeynally.InteractiveSlides.ObjectFactory</value></prop>
+      <prop oor:name="ObjectDocumentServiceName"><value></value></prop>
+      <prop oor:name="ObjectMiscStatus"><value>0</value></prop>
+      <prop oor:name="ObjectVerbs"><value>PRIMARY SHOW</value></prop>
+    </node>
+  </node>
+  <node oor:name="MimeTypeClassIDRelations">
+    <prop oor:name="application/vnd.interactive-slide" oor:op="replace" oor:type="xs:string"><value>5B0E7C52-3D1B-4C57-9B2E-6E1C5A7F1D30</value></prop>
+  </node>
+  <node oor:name="ObjectNames">
+    <node oor:name="InteractiveSlide" oor:op="replace">
+      <prop oor:name="ObjectUIName">
+        <value xml:lang="en-US">Interactive slide</value>
+        <value xml:lang="ru">Интерактивный слайд</value>
+      </prop>
+      <prop oor:name="ClassID"><value>5B0E7C52-3D1B-4C57-9B2E-6E1C5A7F1D30</value></prop>
+    </node>
+  </node>
+</oor:component-data>

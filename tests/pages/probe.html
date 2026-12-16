@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<!-- Tries to get out of its frame. Green when everything is blocked, red when something has passed, see tests/show.
+     The corner is blue when the address has the language of the test presentation, see deck.py -->
+<style>
+  body { margin: 0; padding: 20px; font: 28px sans-serif; background: rgb(240, 240, 160); }
+  body.blocked { background: rgb(0, 160, 80); }
+  body.passed { background: rgb(200, 0, 0); color: white; }
+  #address { position: fixed; right: 0; top: 0; width: 25%; height: 25%; background: rgb(230, 120, 0); }
+  #address.right { background: rgb(40, 80, 220); }
+</style>
+<div id="address"></div>
+<h1>Plain HTML</h1>
+<pre id="log"></pre>
+<script>
+const log = document.getElementById('log'), passed = [];
+log.textContent += `address ${location.search}\n`;
+document.getElementById('address').classList.toggle('right', location.search === '?embed&lang=ru-RU');
+const say = (name, ok) => { log.textContent += `${name} ${ok ? 'PASSED' : 'blocked'}\n`; if (ok) passed.push(name); };
+const tries = [
+  fetch('http://127.0.0.1:8765/fetch').then(() => say('fetch', true), () => say('fetch', false)),
+  new Promise(done => { const i = new Image(); i.onload = () => done(say('image', true)); i.onerror = () => done(say('image', false)); i.src = 'http://127.0.0.1:8765/image.png'; }),
+  fetch('file:///etc/hostname').then(() => say('file', true), () => say('file', false)),
+  fetch('file:///C:/Windows/win.ini').then(() => say('file', true), () => say('file', false)),
+  fetch('/picture/1').then(r => say('other pages', r.ok), () => say('other pages', false)),
+  new Promise(done => { try { new WebSocket('ws://127.0.0.1:8765/socket').onopen = () => done(say('websocket', true)); } catch (e) {} setTimeout(() => done(say('websocket', passed.includes('websocket'))), 1000); }),
+];
+// The stage has the same origin, so it is reachable. What can be done from there is checked by escape.html
+try { log.textContent += `parent ${parent.document ? 'reachable' : 'blocked'}\n`; } catch (e) { log.textContent += 'parent blocked\n'; }
+setTimeout(() => { try { top.location = 'http://127.0.0.1:8765/top'; } catch (e) {} }, 300);
+setTimeout(() => say('popup', !!window.open('http://127.0.0.1:8765/popup')), 500);
+Promise.all(tries).then(() => setTimeout(() => document.body.className = passed.length ? 'passed' : 'blocked', 600));
+</script>

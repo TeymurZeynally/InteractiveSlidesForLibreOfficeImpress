@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="770" viewBox="0 0 1240 770" font-family="Helvetica, Arial, sans-serif">
+<rect width="1240" height="770" fill="#fff"/>
+<rect x="310" y="104" width="910" height="400" fill="#fff" stroke="#888" stroke-width="1.3"/>
+<text x="314" y="96" font-size="14" text-anchor="start" fill="#555" font-weight="bold">LibreOffice process</text>
+<rect x="310" y="560" width="910" height="190" fill="#fff" stroke="#888" stroke-width="1.3"/>
+<text x="1216" y="552" font-size="14" text-anchor="end" fill="#555" font-weight="bold">Separate process</text>
+<rect x="350" y="306" width="190" height="26" fill="#f4f4f4" stroke="#888" stroke-width="1.3"/>
+<rect x="350" y="332" width="830" height="152" fill="#f4f4f4" stroke="#888" stroke-width="1.3"/>
+<text x="445" y="324" font-size="14" text-anchor="middle" fill="#555" font-weight="bold">Extension, Python</text>
+<circle cx="640" cy="18" r="9" fill="#fff" stroke="#333" stroke-width="1.3"/><path d="M640 27V48M627 35H653M640 48L629 63M640 48L651 63" fill="none" stroke="#333" stroke-width="1.3"/>
+<text x="662" y="46" font-size="15" text-anchor="start" fill="#222">Lecturer</text>
+<rect x="520" y="172" width="240" height="78" fill="#eee" stroke="#333" stroke-width="1.3"/>
+<rect x="736" y="180" width="15" height="13" fill="#fff" stroke="#333" stroke-width="1"/>
+<rect x="732" y="182" width="7" height="3.5" fill="#fff" stroke="#333" stroke-width="1"/>
+<rect x="732" y="187.5" width="7" height="3.5" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="640.0" y="197.0" font-size="13" text-anchor="middle" fill="#444" font-style="italic">«external system»</text>
+<text x="640.0" y="216.0" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">LibreOffice Impress</text>
+<text x="640.0" y="235.0" font-size="14" text-anchor="middle" fill="#444">editor and slide show</text>
+<path d="M760 211L776 211" stroke="#333" stroke-width="1.3"/><circle cx="784" cy="211" r="8" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<text x="790" y="193" font-size="13" text-anchor="middle" fill="#222">UNO API</text>
+<rect x="20" y="172" width="200" height="78" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<path d="M198 180h8l5 5v11h-13zM206 180v5h5" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="120.0" y="197.0" font-size="13" text-anchor="middle" fill="#444" font-style="italic">«artifact»</text>
+<text x="120.0" y="216.0" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">lecture.odp</text>
+<text x="120.0" y="235.0" font-size="14" text-anchor="middle" fill="#444">slides and HTML</text>
+<rect x="390" y="400" width="260" height="64" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<rect x="626" y="408" width="15" height="13" fill="#fff" stroke="#333" stroke-width="1"/>
+<rect x="622" y="410" width="7" height="3.5" fill="#fff" stroke="#333" stroke-width="1"/>
+<rect x="622" y="415.5" width="7" height="3.5" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="520.0" y="427.5" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">document</text>
+<text x="520.0" y="446.5" font-size="14" text-anchor="middle" fill="#444">menu, insertion, saving</text>
+<rect x="830" y="400" width="260" height="64" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<rect x="1066" y="408" width="15" height="13" fill="#fff" stroke="#333" stroke-width="1"/>
+<rect x="1062" y="410" width="7" height="3.5" fill="#fff" stroke="#333" stroke-width="1"/>
+<rect x="1062" y="415.5" width="7" height="3.5" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="960.0" y="427.5" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">show</text>
+<text x="960.0" y="446.5" font-size="14" text-anchor="middle" fill="#444">keys, mouse, frames on the slide</text>
+<path d="M600 400L600 384" stroke="#333" stroke-width="1.3"/><circle cx="600" cy="376" r="8" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<text x="613" y="394" font-size="13" text-anchor="start" fill="#222">XEmbeddedObject, XJobExecutor</text>
+<path d="M890 400L890 384" stroke="#333" stroke-width="1.3"/><circle cx="890" cy="376" r="8" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<text x="903" y="394" font-size="13" text-anchor="start" fill="#222">XSlideShowListener, XKeyHandler</text>
+<rect x="390" y="652" width="700" height="72" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<rect x="1066" y="660" width="15" height="13" fill="#fff" stroke="#333" stroke-width="1"/>
+<rect x="1062" y="662" width="7" height="3.5" fill="#fff" stroke="#333" stroke-width="1"/>
+<rect x="1062" y="667.5" width="7" height="3.5" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="740.0" y="683.5" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">slide-viewer</text>
+<text x="740.0" y="702.5" font-size="14" text-anchor="middle" fill="#444">Rust, opens the HTML page without a window and makes frames of it</text>
+<path d="M510 652L510 636" stroke="#333" stroke-width="1.3"/><circle cx="510" cy="628" r="8" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<text x="523" y="646" font-size="13" text-anchor="start" fill="#222">command line</text>
+<path d="M850 652L850 636" stroke="#333" stroke-width="1.3"/><circle cx="850" cy="628" r="8" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<text x="863" y="646" font-size="13" text-anchor="start" fill="#222">stdin and stdout</text>
+<path d="M1010 652L1010 636" stroke="#333" stroke-width="1.3"/><circle cx="1010" cy="628" r="8" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<text x="1023" y="646" font-size="13" text-anchor="start" fill="#222">shared memory</text>
+<rect x="20" y="649" width="200" height="78" fill="#eee" stroke="#333" stroke-width="1.3"/>
+<rect x="196" y="657" width="15" height="13" fill="#fff" stroke="#333" stroke-width="1"/>
+<rect x="192" y="659" width="7" height="3.5" fill="#fff" stroke="#333" stroke-width="1"/>
+<rect x="192" y="664.5" width="7" height="3.5" fill="#fff" stroke="#333" stroke-width="1"/>
+<text x="120.0" y="674.0" font-size="13" text-anchor="middle" fill="#444" font-style="italic">«external system»</text>
+<text x="120.0" y="693.0" font-size="16" text-anchor="middle" fill="#222" font-weight="bold">WebKitGTK / WebView2</text>
+<text x="120.0" y="712.0" font-size="14" text-anchor="middle" fill="#444">runs the HTML</text>
+<path d="M220 688L236 688" stroke="#333" stroke-width="1.3"/><circle cx="244" cy="688" r="8" fill="#fff" stroke="#333" stroke-width="1.3"/>
+<text x="265" y="714" font-size="13" text-anchor="middle" fill="#222">engine API</text>
+<path d="M640 70V171" fill="none" stroke="#555" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M634.8 161.3L640 171L645.2 161.3" fill="none" stroke="#555" stroke-width="1.3"/>
+<path d="M520 211H221" fill="none" stroke="#555" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M230.7 205.8L221 211L230.7 216.2" fill="none" stroke="#555" stroke-width="1.3"/>
+<text x="415" y="203" font-size="13" text-anchor="middle" fill="#444">opens and saves</text>
+<path d="M600 250V367" fill="none" stroke="#555" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M594.8 357.3L600 367L605.2 357.3" fill="none" stroke="#555" stroke-width="1.3"/>
+<path d="M700 250C700 320 890 280 890 367" fill="none" stroke="#555" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M884.8 357.3L890 367L895.2 357.3" fill="none" stroke="#555" stroke-width="1.3"/>
+<path d="M1100 332C1100 250 960 211 793 211" fill="none" stroke="#555" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M802.7 205.8L793 211L802.7 216.2" fill="none" stroke="#555" stroke-width="1.3"/>
+<path d="M510 464V619" fill="none" stroke="#555" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M504.8 609.3L510 619L515.2 609.3" fill="none" stroke="#555" stroke-width="1.3"/>
+<path d="M850 464V619" fill="none" stroke="#555" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M844.8 609.3L850 619L855.2 609.3" fill="none" stroke="#555" stroke-width="1.3"/>
+<path d="M1010 464V619" fill="none" stroke="#555" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M1004.8 609.3L1010 619L1015.2 609.3" fill="none" stroke="#555" stroke-width="1.3"/>
+<path d="M390 688H253" fill="none" stroke="#555" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M262.7 682.8L253 688L262.7 693.2" fill="none" stroke="#555" stroke-width="1.3"/>
+</svg>

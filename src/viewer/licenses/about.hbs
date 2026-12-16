@@ -1,0 +1,13 @@
+Libraries inside slide-viewer and their licenses.
+The source code of each library is at the address next to its name.
+{{#each licenses}}
+
+================================================================================
+{{name}}
+
+{{#each used_by}}
+    {{crate.name}} {{crate.version}}    https://crates.io/crates/{{crate.name}}/{{crate.version}}
+{{/each}}
+
+{{{text}}}
+{{/each}}

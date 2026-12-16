@@ -1,0 +1,6 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<!-- Tries to open another address in its own frame. Red if that has passed, see tests/show -->
+<style>body { margin: 0; padding: 20px; font: 28px sans-serif; background: rgb(60, 90, 200); color: white; }</style>
+<h1>Navigates itself</h1>
+<script>setTimeout(() => { location = 'http://127.0.0.1:8765/self'; }, 300);</script>

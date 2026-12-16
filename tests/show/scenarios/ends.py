@@ -1,0 +1,25 @@
+# The only slide of a custom slide show: nothing comes before the first step and only a black screen after the last one
+start(only=7)
+box = objects(7)[0]
+expect(shot('begins'), box, 0, 'the object shows its first step')
+key('prev', 1)
+check('the first slide stays', slide() == 0, slide())
+key('next')
+expect(shot('step'), box, 1, 'then the steps go again')
+key('next')
+key('next')
+expect(shot('last-step'), box, 3, 'the last step')
+key('next', 1.5)
+shot('after-the-last-slide')
+key('prev', 3)
+expect(shot('back'), box, 3, 'from the black screen the slide comes back on its last step')
+key('prev', 1)
+expect(shot('a-step-back'), box, 2, 'and its steps go')
+
+# The presenter presses B to make the screen black and B again to return the slide
+key('blank', 1)
+check('the screen is black', near(square(shot('black'), box), (0, 0, 0), 12))
+key('blank', 2)
+expect(shot('slide-again'), box, 2, 'the slide returns with the same step')
+key('next')
+expect(shot('next-step'), box, 3, 'and its steps go')

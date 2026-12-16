@@ -1,0 +1,38 @@
+# Steps with the keys: every step plays its animation and stops on its colour, the slide is seen under the page
+start()
+box = objects(1)[0]
+over = point(*OVER_AT)
+key('next', 0.3)
+shot('fade-transition')
+wait(2.5)
+picture = shot('slide-2')
+check('the second slide is on the show', slide() == 1, slide())
+expect(picture, box, 0, 'the object shows its first step')
+check('the slide is seen under the page', near(picture.colour(*box.at(*CORNER)), SLIDE_BACKGROUND, 12), picture.colour(*box.at(*CORNER)))
+check('what does not move is drawn', near(picture.colour(*box.at(*STILL_AT)), STILL, 12), picture.colour(*box.at(*STILL_AT)))
+
+key('next', 1.5)
+picture = shot('effect')
+check('the effect of the slide comes before the steps', near(picture.colour(*over), OVER, 12), picture.colour(*over))
+expect(picture, box, 0, 'the effect leaves the object as it is')
+
+key('next', 0.7)
+seen = square(shot('during-the-step'), box)
+check('a step is animated', between(seen, COLOURS[0], COLOURS[1]), seen)
+wait(STEP)
+expect(shot('step-1'), box, 1, 'the step stops on its colour')
+
+key('next')
+key('next')
+expect(shot('last-step'), box, 3, 'the last step')
+key('next', 2.5)
+check('after the last step the next slide comes', slide() == 2, slide())
+
+key('prev', 3)
+picture = shot('back-from-the-next-slide')
+check('PageUp returns to the slide', slide() == 1, slide())
+expect(picture, box, 3, 'the object comes back on its last step, nothing is left of the transition')
+key('prev', 1)
+expect(shot('a-step-back'), box, 2, 'a step back shows the previous step at once')
+key('escape', 2)
+check('Esc ends the show', slide() is None, slide())

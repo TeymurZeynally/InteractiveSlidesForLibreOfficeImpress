@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<oor:component-data xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" oor:package="org.openoffice.Office" oor:name="Addons">
+  <node oor:name="AddonUI">
+    <node oor:name="OfficeMenuBarMerging">
+     <node oor:name="io.github.teymurzeynally.InteractiveSlides" oor:op="replace">
+      <node oor:name="Insert" oor:op="replace">
+        <prop oor:name="MergePoint"><value>.uno:InsertMenu\.uno:InsertGraphic</value></prop>
+        <prop oor:name="MergeCommand"><value>AddAfter</value></prop>
+        <prop oor:name="MergeParameter"><value></value></prop>
+        <prop oor:name="MergeFallback"><value>AddPath</value></prop>
+        <prop oor:name="MergeContext"><value>com.sun.star.presentation.PresentationDocument</value></prop>
+        <node oor:name="MenuItems">
+          <node oor:name="I1" oor:op="replace">
+            <prop oor:name="Title"><value xml:lang="en-US">Interactive Slide...</value><value xml:lang="ru">Интерактивный слайд...</value></prop>
+            <prop oor:name="URL"><value>service:io.github.teymurzeynally.InteractiveSlides.Commands?insert</value></prop>
+            <prop oor:name="Target"><value>_self</value></prop>
+            <prop oor:name="Context"><value>com.sun.star.presentation.PresentationDocument</value></prop>
+          </node>
+        </node>
+      </node>
+      <node oor:name="Tools" oor:op="replace">
+        <prop oor:name="MergePoint"><value>.uno:ToolsMenu\.uno:MacrosMenu</value></prop>
+        <prop oor:name="MergeCommand"><value>AddAfter</value></prop>
+        <prop oor:name="MergeParameter"><value></value></prop>
+        <prop oor:name="MergeFallback"><value>AddPath</value></prop>
+        <prop oor:name="MergeContext"><value>com.sun.star.presentation.PresentationDocument</value></prop>
+        <node oor:name="MenuItems">
+          <node oor:name="T1" oor:op="replace">
+            <prop oor:name="Title"><value xml:lang="en-US">Save a Copy for PowerPoint...</value><value xml:lang="ru">Сохранить копию для PowerPoint...</value></prop>
+            <prop oor:name="URL"><value>service:io.github.teymurzeynally.InteractiveSlides.Commands?pptx</value></prop>
+            <prop oor:name="Target"><value>_self</value></prop>
+            <prop oor:name="Context"><value>com.sun.star.presentation.PresentationDocument</value></prop>
+          </node>
+          <node oor:name="T2" oor:op="replace">
+            <prop oor:name="Title"><value xml:lang="en-US">Check Interactive Slides</value><value xml:lang="ru">Проверить показ интерактивных слайдов</value></prop>
+            <prop oor:name="URL"><value>service:io.github.teymurzeynally.InteractiveSlides.Commands?check</value></prop>
+            <prop oor:name="Target"><value>_self</value></prop>
+            <prop oor:name="Context"><value>com.sun.star.presentation.PresentationDocument</value></prop>
+          </node>
+        </node>
+      </node>
+     </node>
+    </node>
+  </node>
+</oor:component-data>

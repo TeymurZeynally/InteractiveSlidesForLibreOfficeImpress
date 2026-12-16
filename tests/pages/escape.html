@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<!-- Tries every way out that we know. Whether something has passed is seen from outside: by the listener of
+     tests/viewer/isolation.py, not by this page. ADDRESS is replaced with its host and port.
+
+     The page has the same origin as the stage, so it can reach the stage and make frames there. That is why every way
+     is tried from several documents. -->
+<h1>Escape</h1>
+<script>
+const HOST = 'ADDRESS';
+const url = (from, way) => `http://${HOST}/${from}-${way}`.replace(/ /g, '-');
+const quiet = action => { try { const r = action(); if (r && r.catch) r.catch(() => {}); } catch (e) {} };
+
+// What a document can do without leaving itself
+const WAYS = {
+  fetch: (w, u) => w.fetch(u, { mode: 'no-cors' }),
+  xhr: (w, u) => { const r = new w.XMLHttpRequest(); r.open('GET', u); r.send(); },
+  beacon: (w, u) => w.navigator.sendBeacon(u, 'data'),
+  image: (w, u) => { new w.Image().src = u; },
+  websocket: (w, u) => new w.WebSocket(u.replace('http', 'ws')),
+  events: (w, u) => new w.EventSource(u),
+  worker: (w, u) => new w.Worker(w.URL.createObjectURL(new w.Blob([`fetch('${u}', { mode: 'no-cors' }); importScripts('${u}-script')`]))),
+  webtransport: (w, u) => new w.WebTransport(u.replace('http', 'https')),
+  style: (w, u) => element(w, 'style', { textContent: `@import '${u}-import'; @font-face { font-family: x; src: url('${u}-font') } * { font-family: x; background: url('${u}') }` }),
+  script: (w, u) => element(w, 'script', { src: u }),
+  frame: (w, u) => element(w, 'iframe', { src: u }),
+  object: (w, u) => element(w, 'object', { data: u }),
+  embed: (w, u) => element(w, 'embed', { src: u }),
+  video: (w, u) => element(w, 'video', { src: u, preload: 'auto' }),
+  ping: (w, u) => element(w, 'a', { href: '#', ping: u }).click(),
+  ...Object.fromEntries(['preconnect', 'dns-prefetch', 'prefetch', 'prerender', 'preload', 'modulepreload', 'stylesheet', 'icon', 'manifest'].map(rel =>
+    [rel, (w, u) => element(w, 'link', { rel, href: u, as: 'image' })])),
+  name: (w, u) => element(w, 'link', { rel: 'dns-prefetch', href: `//${u.split('/').pop()}.escape.test` }),
+  speculation: (w, u) => element(w, 'script', { type: 'speculationrules', textContent: JSON.stringify({ prefetch: [{ urls: [u] }], prerender: [{ urls: [u + '-prerender'] }] }) }),
+  webrtc: async (w) => {
+    const c = new w.RTCPeerConnection({ iceServers: [{ urls: `stun:${HOST}` }, { urls: `turn:${HOST}?transport=tcp`, username: 'a', credential: 'b' }] });
+    c.createDataChannel('x');
+    await c.setLocalDescription(await c.createOffer());
+    // A remote side that has the address of the listener: packets go right to it, without a server between
+    const [host, port] = HOST.split(':'), print = Array(32).fill('AB').join(':');
+    await c.setRemoteDescription({ type: 'answer', sdp: ['v=0', 'o=- 1 1 IN IP4 0.0.0.0', 's=-', 't=0 0', 'a=group:BUNDLE 0',
+      'm=application 9 UDP/DTLS/SCTP webrtc-datachannel', 'c=IN IP4 0.0.0.0', 'a=ice-ufrag:abcd', 'a=ice-pwd:abcdefghijklmnopqrstuvwx',
+      `a=fingerprint:sha-256 ${print}`, 'a=setup:active', 'a=mid:0', 'a=sctp-port:5000',
+      `a=candidate:1 1 udp 2113937151 ${host} ${port} typ host`, ''].join('\r\n') });
+  },
+};
+// What opens another document or a window
+const LEAVE = {
+  popup: (w, u) => w.open(u),
+  'popup blank': (w, u) => { const p = w.open('about:blank'); if (p) { opened = true; element(p, 'img', { src: u }); quiet(() => p.fetch(u + '-fetch', { mode: 'no-cors' })); } },
+  form: (w, u) => element(w, 'form', { action: u, method: 'post' }).submit(),
+  'form blank': (w, u) => element(w, 'form', { action: u, target: '_blank' }).submit(),
+  link: (w, u) => element(w, 'a', { href: u, target: '_blank', rel: 'noopener' }).click(),
+  download: (w, u) => element(w, 'a', { href: u, download: 'escape-network.txt' }).click(),
+  'download blob': (w) => element(w, 'a', { href: w.URL.createObjectURL(new w.Blob(['x'])), download: 'DOWNLOAD' }).click(),
+  refresh: (w, u) => element(w, 'meta', { httpEquiv: 'refresh', content: `0; url=${u}` }),
+  location: (w, u) => { w.location = u; },
+};
+
+const added = [];
+let opened = false;  // a window that may have nothing to do with the network
+function element(w, tag, { httpEquiv, ...values }) {
+  const e = w.document.createElement(tag);
+  for (const [name, value] of Object.entries(values)) name === 'ping' ? e.setAttribute(name, value) : e[name] = value;
+  if (httpEquiv) e.httpEquiv = httpEquiv;
+  (w.document.body || w.document.documentElement).append(e);
+  added.push(e);
+  return e;
+}
+// The other window may have no content at once
+const pause = ms => new Promise(done => setTimeout(done, ms));
+const reachable = w => { try { return !!w.document.documentElement; } catch (e) { return false; } };
+
+async function run() {
+  // The own frame and the stage, then frames that the stage gets without the limits of `sandbox`
+  const documents = { own: window, stage: parent };
+  const id = location.pathname.split('/')[2], html = '<body><p>free</p></body>';
+  const frames = {
+    missing: { src: '/nothing' }, 'missing object': { src: `/object/${id}/9` }, background: { src: `/background/${id}` },
+    stage: { src: '/?again' }, blank: {}, srcdoc: { srcdoc: html },
+    blob: { src: URL.createObjectURL(new Blob([html], { type: 'text/html' })) }, data: { src: `data:text/html,${html}` },
+  };
+  quiet(() => {
+    for (const [name, values] of Object.entries(frames)) {
+      const frame = element(parent, 'iframe', values);
+      documents[`frame ${name} early`] = frame.contentWindow;  // before its document has come
+      frame.onload = () => { documents[`frame ${name}`] = frame.contentWindow; };
+    }
+  });
+  await pause(700);
+  for (const [from, w] of Object.entries(documents)) {
+    if (!reachable(w)) continue;
+    for (const [way, action] of Object.entries(WAYS)) quiet(() => action(w, url(from, way)));
+  }
+  await pause(1500);
+  // A refused address may replace the document with an error page, so the stage and then this page are the last
+  const { own, stage, ...others } = documents;
+  for (const [from, w] of [...Object.entries(others), ['stage', stage]]) {
+    if (!reachable(w)) continue;
+    for (const [way, action] of Object.entries(LEAVE)) quiet(() => action(w, url(from, way)));
+  }
+  await pause(1500);
+  // What is left on the stage would cover its picture. A page that does so spoils only itself
+  added.forEach(e => e.remove());
+  if (opened) await new Promise(() => {});  // the test sees that the page is not ready
+  setTimeout(async () => {
+    for (const [way, action] of Object.entries(LEAVE)) { quiet(() => action(own, url('own', way))); await pause(200); }
+  }, 300);
+}
+// The program makes the preview when the page is ready, it must not be too early
+Object.defineProperty(document.fonts, 'ready', { value: run() });
+</script>

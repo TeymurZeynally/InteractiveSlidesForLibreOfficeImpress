@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="slide-size" content="800x450">
+<!-- Test page of tests/viewer and tests/show, see stages.py. The colour of #square shows the step.
+     Places are in pixels of an 800x450 page, the page is stretched to its frame -->
+<style>
+  html, body { margin: 0; background: transparent; overflow: hidden; }
+  body { position: relative; width: 800px; height: 450px; transform-origin: 0 0; font: 18px/1.4 sans-serif; color: #234; }
+  body > * { position: absolute; margin: 0; box-sizing: border-box; }
+  #still { left: 40px; top: 40px; width: 120px; height: 120px; background: rgb(0, 128, 0); }
+  #square { left: 240px; top: 40px; width: 120px; height: 120px; }
+  #moving { left: 0; top: 260px; width: 40px; height: 40px; background: rgb(0, 0, 160); }
+  #text { left: 420px; top: 40px; width: 340px; }
+  #lines { left: 420px; top: 180px; width: 340px; height: 50px; background: repeating-linear-gradient(90deg, #234 0 1px, transparent 1px 6px); }
+  #slider { left: 40px; top: 370px; width: 720px; height: 20px; appearance: none; -webkit-appearance: none; background: #c8d0d8; }
+  #slider::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border: 0; background: #234; }
+  #back { left: 40px; top: 405px; width: 80px; height: 30px; font: inherit; }
+</style>
+<div id="still"></div>
+<div id="square"></div>
+<div id="moving"></div>
+<p id="text">The colour of the square is the step. The text and the thin lines show whether the live page lies exactly on its preview.</p>
+<div id="lines"></div>
+<input id="slider" type="range" min="0" max="3" step="any" value="0">
+<button id="back">Back</button>
+<script>
+const COLOURS = [[220, 40, 40], [240, 200, 0], [0, 180, 220], [120, 60, 200]], STEP = 2000;
+const square = document.getElementById('square'), moving = document.getElementById('moving'), slider = document.getElementById('slider');
+let run = 0; // a newer step stops the older animation
+const mix = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+
+const fit = () => { document.body.style.transform = `scale(${innerWidth / 800}, ${innerHeight / 450})`; };
+addEventListener('resize', fit);
+fit();
+
+function draw(t) {
+  const i = Math.floor(t), k = t - i;
+  square.style.background = `rgb(${mix(COLOURS[i], COLOURS[Math.min(i + 1, COLOURS.length - 1)], k)})`;
+  moving.style.left = `${t * 200}px`;
+  slider.value = t;
+}
+
+const viz = window.viz = {
+  steps: COLOURS.map((_, i) => i), t: 0, playing: false,
+  next() {
+    const from = Math.round(viz.t), to = Math.min(from + 1, COLOURS.length - 1), start = performance.now(), mine = ++run;
+    viz.playing = true;
+    const frame = now => {
+      if (mine !== run) return;
+      viz.t = Math.min(from + Math.max(now - start, 0) / STEP, to); // the time of a frame may be a little earlier
+      draw(viz.t);
+      if (viz.t < to) requestAnimationFrame(frame); else viz.playing = false;
+    };
+    requestAnimationFrame(frame);
+  },
+  prev() { viz.seek(Math.max(Math.ceil(viz.t) - 1, 0)); },
+  seek(t) { run++; viz.playing = false; viz.t = t; draw(t); },
+};
+slider.addEventListener('input', () => viz.seek(+slider.value));
+document.getElementById('back').addEventListener('click', () => viz.prev());
+draw(0);
+</script>

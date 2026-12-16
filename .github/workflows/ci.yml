@@ -1,0 +1,44 @@
+# Builds the extension and runs the quick tests on a push to main and on a pull request. Release runs it before it makes
+# a release. tests/show needs a real desktop and several minutes, so it is run by hand.
+# Actions are pinned by commits: a tag can be moved to another code.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'assets/**']
+  pull_request:
+    paths-ignore: ['**.md', 'assets/**']
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # A release is built from nothing: other runs can write to the cache
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        with:
+          path: src/viewer/target/container
+          key: programs-${{ hashFiles('src/viewer/Cargo.lock', 'src/viewer/build.Dockerfile') }}
+
+      - run: ./build.sh
+
+      - name: Test
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-impress libreoffice-script-provider-python libwebkit2gtk-4.1-0 xvfb
+          xvfb-run -a python3 tests/viewer/test.py
+          xvfb-run -a python3 tests/viewer/isolation.py
+          xvfb-run -a python3 tests/document/test.py
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: extension
+          path: dist
+          if-no-files-found: error

@@ -1,0 +1,46 @@
+# A pushed tag v* becomes a GitHub release once the checks of CI pass on it. Its notes are the section of that version
+# in CHANGELOG.md, its files are the extension and the file where LibreOffice looks for updates.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: The version of the extension is the one in the tag
+        run: |
+          grep -qF "<version value=\"${TAG#v}\"/>" src/extension/description.xml \
+            || { echo "src/extension/description.xml has another version than $TAG" >&2; exit 1; }
+
+      - name: Notes from CHANGELOG.md
+        run: |
+          awk -v head="## [${TAG#v}]" 'index($0, "## [") == 1 { p = index($0, head) == 1; next } p && !/^\[[^]]*\]: /' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "CHANGELOG.md has no section for $TAG" >&2; exit 1; }
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: extension
+          path: dist
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" --title "$TAG" --notes-file notes.md --verify-tag \
+            dist/interactive-slides-for-libreoffice-impress.oxt dist/interactive-slides-for-libreoffice-impress.update.xml

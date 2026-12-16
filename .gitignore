@@ -1,0 +1,10 @@
+# Working notes: plans, decisions, results of checks
+/docs/
+
+# Builds
+/dist/
+target/
+__pycache__/
+
+# LibreOffice creates them next to an open document, with the name of the user inside
+.~lock.*#
