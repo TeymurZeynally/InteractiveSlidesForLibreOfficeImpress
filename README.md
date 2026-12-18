@@ -38,7 +38,7 @@ With this extension the animation is right on the slide, under the title, like a
 
 ## Quick start
 
-1. Download `interactive-slides-for-libreoffice-impress.oxt` from the [Releases](../../releases) page and double-click it: LibreOffice itself will offer to install the extension. After that LibreOffice has to be restarted.
+1. Download the extension from the [LibreOffice Extensions](https://extensions.libreoffice.org/en/extensions/show/99885) catalogue or from the [Releases](../../releases) page: both have the same file, `interactive-slides-for-libreoffice-impress.oxt`. Double-click it, and LibreOffice itself will offer to install the extension. After that LibreOffice has to be restarted. New versions come out on GitHub first and are uploaded to the catalogue by hand, so they may appear there later.
 2. Open Impress and choose **Tools → Check Interactive Slides**. The extension checks whether it can show animations on your computer, and if something is missing, it tells you what to install.
 3. Now choose **Insert → Interactive Slide...** and pick an HTML file. For the first time take [osi-tcp-ip.html](examples/osi-tcp-ip.html) from the examples. The animation appears on the slide, and you can move and resize it like an ordinary picture.
 4. Press `F5` and go through the slides.
